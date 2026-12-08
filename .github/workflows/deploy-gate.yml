@@ -1,0 +1,25 @@
+name: deploy-gate
+
+# Approval chain demo: "build" runs freely, "deploy" waits until a required
+# reviewer approves the "production" environment in GitHub.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (placeholder)
+        run: echo "Building commit $GITHUB_SHA"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production # pauses here until a required reviewer approves
+    steps:
+      - name: Deploy (placeholder)
+        run: echo "Deploying $GITHUB_SHA to production after approval"
